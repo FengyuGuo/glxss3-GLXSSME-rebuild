@@ -15,14 +15,12 @@ GLXSS G25（亮亮视野）PC 端调试工具 —— 单文件 CLI
   docs/ch-display.md  docs/ch-hid.md  docs/ch-uvc.md
   docs/firmware-boot-protocol.md  docs/ch-firmware.md
 
-依赖：Python 3.8+，仅硬件命令需要 pyusb（pip install pyusb）。
+依赖：Python 3.6+，仅硬件命令需要 pyusb（pip install pyusb）。
       Windows 还需要 libusb-1.0.dll（以及设备绑定 WinUSB），Linux 需要 udev 权限。
 
 安全：本工具不会写 EEPROM（危险命令 0x21/0x06 未实现）。
       flash 默认 dry-run，必须显式 --yes 才会向 03e7:2150 写数据。
 """
-
-from __future__ import annotations
 
 import argparse
 import hashlib
@@ -31,7 +29,7 @@ import struct
 import sys
 import time
 import zlib
-from typing import NoReturn
+from typing import NoReturn, Tuple
 
 # ---------------------------------------------------------------------------
 # 可选依赖：pyusb。没有安装时 --help / decode-uvc / flash dry-run 仍然可用。
@@ -523,7 +521,7 @@ def pattern_bars() -> bytes:
     return bytes(buf)
 
 
-def parse_color(text: str) -> tuple[int, int, int]:
+def parse_color(text: str) -> Tuple[int, int, int]:
     s = text.strip().lstrip("#")
     if len(s) == 8:
         s = s[:6]
@@ -535,7 +533,7 @@ def parse_color(text: str) -> tuple[int, int, int]:
         die("颜色不是合法十六进制: %r" % text)
 
 
-def pattern_solid(color: tuple[int, int, int]) -> bytes:
+def pattern_solid(color: Tuple[int, int, int]) -> bytes:
     return bytes((color[0], color[1], color[2], 255)) * (FRAME_W * FRAME_H)
 
 

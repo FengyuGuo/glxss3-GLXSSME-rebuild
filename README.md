@@ -110,6 +110,7 @@ app/          我们自己的 Android App（Kotlin + Compose）
   dlna/       DLNA 接收端（视频 App 投屏 → 解码 → USB）
   uvc/        UVC 摄像头（纯 Kotlin）
 code/         PC 端协议验证脚本
+client/       PC 桌面客户端（Python/tkinter：显示测试图 + UVC 摄像头）
 docs/         分析笔记与各子系统章节
 dist/         构建好的 APK
 ```

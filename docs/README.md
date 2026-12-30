@@ -48,6 +48,9 @@ PC 端调试统一入口：[`code/glxss.py`](../code/glxss.py)（单文件 CLI�
 `list/status/bright/screen/mode/roll/eeprom/version/hid/frame/uvc/flash/decode-uvc`；
 安装、权限、示例见 [`code/README.md`](../code/README.md)）。
 
+PC 桌面客户端：[`client/glxss_client.py`](../client/glxss_client.py)（Python/tkinter GUI：
+显示测试图、屏幕控制、UVC 摄像头预览与快照；见 [`client/README.md`](../client/README.md)）。
+
 ## 4. 建议阅读路径
 
 **我只想用起来**
@@ -58,6 +61,9 @@ PC 端调试统一入口：[`code/glxss.py`](../code/glxss.py)（单文件 CLI�
 
 **我想在 PC 上调试眼镜**
 → [code/README.md](../code/README.md) → [code/glxss.py](../code/glxss.py)（`list` / `status` / `frame` / `hid` / `uvc`）
+
+**我想在 PC 上用图形界面看测试图和摄像头画面**
+→ [client/README.md](../client/README.md) → [client/glxss_client.py](../client/glxss_client.py)
 
 **我要接摄像头**
 → [ch-uvc.md](ch-uvc.md) → [uvc-camera-plan.md](uvc-camera-plan.md)（选型与坑）
